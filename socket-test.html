@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket.io Test</title>
+</head>
+<body>
+
+    <h1>Socket.io Test</h1>
+
+    <input id="message" type="text" placeholder="Type a message">
+    <button onclick="sendMessage()">Send</button>
+
+    <p id="status">Connecting...</p>
+    <div id="messages"></div>
+
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+
+    <script>
+        const socket = io("http://localhost:3000");
+
+        socket.on("connect", () => {
+            document.getElementById("status").innerText =
+                "Connected to server!";
+        });
+
+        socket.on("receiveMessage", (message) => {
+            const messageElement = document.createElement("p");
+            messageElement.innerText = "Message: " + message;
+            document.getElementById("messages").appendChild(messageElement);
+        });
+
+        function sendMessage() {
+            const message = document.getElementById("message").value;
+
+            socket.emit("sendMessage", message);
+
+            document.getElementById("message").value = "";
+        }
+    </script>
+
+</body>
+</html>
